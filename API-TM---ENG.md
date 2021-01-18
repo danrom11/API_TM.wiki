@@ -18,14 +18,14 @@
 1. [SetPrice](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#setpricestring-classid-string-instanceid-string-yoursecretkey)<br/>
 2. [RemoveAll](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#removeallstring-yoursecretkey)<br/>
 3. [ItemRequest](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#itemrequeststring-botid-string-yoursecretkey)<br/>
-4. [ReportCreatedTrade](цвц)<br/>
-5. [ReportFailedTrade](цвц)<br/>
-6. [MarketTrades](цвц)<br/>
-7. [MassSetPrice](цвц)<br/>
+4. [ReportCreatedTrade](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#reportcreatedtradestring-requestid-string-tradeofferid-string-yoursecretkey)<br/>
+5. [ReportFailedTrade](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#reportfailedtradestring-requestid-string-yoursecretkey)<br/>
+6. [MarketTrades](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#markettradesstring-yoursecretkey)<br/>
+7. [MassSetPrice](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#masssetpricestring-name-string-price-string-yoursecretkey)<br/>
 ### Buying items: ###
-1. [Buy](цвц)<br/>
+1. [Buy](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#buystring-classid-string-instanceid-string-price-string-hash-string-partner-string-token-string-yoursecretkey)<br/>
 ### Orders: ###
-1. [GetOrders](цвц)<br/>
+1. [GetOrders](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#getordersstring-page-string-ext-string-yoursecretkey)<br/>
 2. [InsertOrder](цвц)<br/>
 3. [UpdateOrder](цвц)<br/>
 4. [ProcessOrder](цвц)<br/>
@@ -390,9 +390,6 @@ string page = "321";
 string ext = "1"
 
 string result = API_CSGO.GetOrders(page, ext, key);
-```
-
-string result = API_CSGO.Buy(classid, instanceid, price, hash, partner, token, key);
 ```
 
 ## InsertOrder(string `classid`, string `instanceid`, string `price`, string `hash`, string `partner`, string `token`, string `yoursecretkey`)
