@@ -26,14 +26,14 @@
 1. [Buy](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#buystring-classid-string-instanceid-string-price-string-hash-string-partner-string-token-string-yoursecretkey)<br/>
 ### Orders: ###
 1. [GetOrders](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#getordersstring-page-string-ext-string-yoursecretkey)<br/>
-2. [InsertOrder](цвц)<br/>
-3. [UpdateOrder](цвц)<br/>
-4. [ProcessOrder](цвц)<br/>
-5. [DeleteOrders](цвц)<br/>
-6. [StatusOrders](цвц)<br/>
-7. [GetOrdersLog](цвц)<br/>
+2. [InsertOrder](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#insertorderstring-classid-string-instanceid-string-price-string-hash-string-partner-string-token-string-yoursecretkey)<br/>
+3. [UpdateOrder](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#updateorderstring-classid-string-instanceid-string-price-string-partner-string-token-string-yoursecretkey)<br/>
+4. [ProcessOrder](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#processorderstring-classid-string-instanceid-string-price-string-partner-string-token-string-yoursecretkey)<br/>
+5. [DeleteOrders](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#deleteordersstring-yoursecretkey)<br/>
+6. [StatusOrders](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#statusordersstring-yoursecretkey)<br/>
+7. [GetOrdersLog](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#getorderslogstring-yoursecretkey)<br/>
 ### Notifications: ###
-1. [GetNotifications](цвц)<br/>
+1. [GetNotifications](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#getorderslogstring-yoursecretkey)<br/>
 2. [UpdateNotification](цвц)<br/>
 ### Account Actions: ###
 1. [Trades](цвц)<br/>
