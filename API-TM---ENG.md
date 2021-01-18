@@ -374,3 +374,20 @@ string price = "8000"
 
 string result = API_CSGO.Buy(classid, instanceid, price, hash, partner, token, key);
 ```
+
+## GetOrders(string `page`, string `ext`, string `yoursecretkey`)
+Get a list of your orders, current at the moment. On the website: https://market.csgo.com/orders/
+### Parametrs
+string `page` - Page number, there are 500 items on the page. An optional parameter, if it is not specified in the response, you will receive only 2000 of your applications.<br/>
+string `ext` - It can be 1 or 0, or it can be absent. If the value 1 is passed, then information about who the item will be transferred to is additionally displayed (see the InsertOrder method, the partner and token parameters).<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+string page = "321";
+string ext = "1"
+
+string result = API_CSGO.GetOrders(page, ext, key);
+```
