@@ -349,3 +349,28 @@ string price = "8000"
 
 string result = API_CSGO.MassSetPrice(name, price, key);
 ```
+
+## Buy(string `classid`, string `instanceid`, string `price`, string `hash`, string `partner`, string `token`, string `yoursecretkey`)
+Purchase of an item. In our system, you can only buy one item per request.
+### Parametrs
+string `classid` - Ids of the item that can be found in the link to the item. https://market.dota2.net/item/57939770-57939888-Treasure+Key/ - key in Dota2. 57939770 - [classid], 57939888 - [instanceid].<br/>
+string `instanceid` - Ids of the item that can be found in the link to the item. https://market.dota2.net/item/57939770-57939888-Treasure+Key/ - key in Dota2. 57939770 - [classid], 57939888 - [instanceid].<br/>
+string `price` - The price in kopecks (an integer number) of a given lot, or you can specify any amount greater than the price of the cheapest lot, in the second case the item will be bought at the lowest price.<br/>
+string `hash` - md5 from the item description. You can find it in the ItemInfo method answer. This was introduced so that you can be sure of buying exactly the thing you are buying. If this is not interesting for you, just send an empty string - that is, make a request like ... [price] //? Key = ...<br/>
+string `partner` - Parameters of the trade link of the account that will receive the item. Only need to be specified if you want the item to be transferred directly not to you, but to another Steam user. This parameter works only in CS: GO and Dota2.<br/>
+string `token` - Parameters of the trade link of the account that will receive the item. Only need to be specified if you want the item to be transferred directly not to you, but to another Steam user. This parameter works only in CS: GO and Dota2.<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+string classid= "43212321";
+string instanceid = "86549";
+string hash = "d131dd02c5e6eec4693d9a0698aff95c";
+string partner= "654756756754675463454353";
+string token = "2392";
+string price = "8000"
+
+string result = API_CSGO.Buy(classid, instanceid, price, hash, partner, token, key);
+```
