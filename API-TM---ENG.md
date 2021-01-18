@@ -391,3 +391,132 @@ string ext = "1"
 
 string result = API_CSGO.GetOrders(page, ext, key);
 ```
+
+string result = API_CSGO.Buy(classid, instanceid, price, hash, partner, token, key);
+```
+
+## InsertOrder(string `classid`, string `instanceid`, string `price`, string `hash`, string `partner`, string `token`, string `yoursecretkey`)
+Create a new request to automatically purchase an item.
+### Parametrs
+string `classid` - The ClassID of the item on Steam, can be found in the item link.<br/>
+string `instanceid` - The InstanceID of the item on Steam, can be found in the item link.<br/>
+string `price` - Price in kopecks, integer.<br/>
+string `hash` - If you want to be sure that you are buying (see the Buy method), it is optional - you can send an empty string "[price] //? Key = ...<br/>
+string `partner` - Steam user ID to whom the purchased item will be transferred.<br/>
+string `token` - Token from the link for the exchange of the user to whom the item will be transferred.<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+string classid= "43212321";
+string instanceid = "86549";
+string hash = "d131dd02c5e6eec4693d9a0698aff95c";
+string partner= "654756756754675463454353";
+string token = "2392";
+string price = "8000"
+
+string result = API_CSGO.InsertOrder(classid, instanceid, price, hash, partner, token, key);
+```
+
+## UpdateOrder(string `classid`, string `instanceid`, string `price`, string `partner`, string `token`, string `yoursecretkey`)
+Modify / remove a request to automatically purchase an item.
+### Parametrs
+string `classid` - The ClassID of the item on Steam, can be found in the item link.<br/>
+string `instanceid` - The InstanceID of the item on Steam, can be found in the item link.<br/>
+string `price` - Price in kopecks, integer.<br/>
+string `hash` - If you want to be sure that you are buying (see the Buy method), it is optional - you can send an empty string "[price] //? Key = ...<br/>
+string `partner` - Steam user ID to whom the purchased item will be transferred.<br/>
+string `token` - Token from the link for the exchange of the user to whom the item will be transferred.<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+string classid= "43212321";
+string instanceid = "86549";
+string partner= "654756756754675463454353";
+string token = "2392";
+string price = "8000"
+
+string result = API_CSGO.UpdateOrder(classid, instanceid, price, partner, token, key);
+```
+
+## ProcessOrder(string `classid`, string `instanceid`, string `price`, string `partner`, string `token`, string `yoursecretkey`)
+Using this method, you can create, update, and delete an auto-purchase request for an item.<br/>
+If the request is absent, it will be created, if present, it will be updated.When the price is updated to 0, the order will be deleted.
+### Parametrs
+string `classid` - The ClassID of the item on Steam, can be found in the item link.<br/>
+string `instanceid` - The InstanceID of the item on Steam, can be found in the item link.<br/>
+string `price` - Price in kopecks, integer.<br/>
+string `hash` - If you want to be sure that you are buying (see the Buy method), it is optional - you can send an empty string "[price] //? Key = ...<br/>
+string `partner` - Steam user ID to whom the purchased item will be transferred.<br/>
+string `token` - Token from the link for the exchange of the user to whom the item will be transferred.<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+string classid= "43212321";
+string instanceid = "86549";
+string partner= "654756756754675463454353";
+string token = "2392";
+string price = "8000"
+
+string result = API_CSGO.ProcessOrder(classid, instanceid, price, partner, token, key);
+```
+
+## DeleteOrders(string `yoursecretkey`)
+Delete all requests for automatic purchase of an item at once.
+### Parametrs
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string result = API_CSGO.DeleteOrders(key);
+```
+
+## StatusOrders(string `yoursecretkey`)
+Find out the status of orders.
+### Parametrs
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string result = API_CSGO.StatusOrders(key);
+```
+
+## GetOrdersLog(string `yoursecretkey`)
+This method helps to find out the history of triggering automatic buy orders. The last 100 orders are displayed.
+### Parametrs
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string result = API_CSGO.GetOrdersLog(key);
+```
+
+## GetNotifications(string `yoursecretkey`)
+Get a list of included price change notifications. On the website: https://market.csgo.com/mail/
+### Parametrs
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string result = API_CSGO.GetNotifications(key);
+```
