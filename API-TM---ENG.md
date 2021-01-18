@@ -1,0 +1,351 @@
+## Content ##
+### All items in the market: ###
+1. [NameDB](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#namedb)<br/>
+2. [DownloadDB](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#downloaddbstring-directory-string-namedb)<br/>
+### Public APIs without authorization: ###
+1. [History](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#history)<br/>
+### Item information: ###
+1. [ItemInfo](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#iteminfostring-classid-string-instanceid-string-language-string-yoursecretkey)<br/>
+2. [ItemHistory](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#itemhistorystring-classid-string-instanceid-string-yoursecretkey)<br/>
+3. [GetFloatHash](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#getfloathashstring-classid-string-instanceid-string-yoursecretkey)<br/>
+4. [SellOffers](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#selloffersstring-classid-string-instanceid-string-yoursecretkey)<br/>
+5. [BestSellOffer](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#bestsellofferstring-classid-string-instanceid-string-yoursecretkey)<br/>
+6. [BuyOffers](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#buyoffersstring-classid-string-instanceid-string-yoursecretkey)<br/>
+7. [BestBuyOffer](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#bestbuyofferstring-classid-string-instanceid-string-yoursecretkey)<br/>
+8. [GetBaseName](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#getbasenamestring-markethashname-string-yoursecretkey)<br/>
+9. [GetItemDescription](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#getitemdescriptionstring-classid-string-instanceid-string-yoursecretkey)<br/>
+### Selling items: ###
+1. [SetPrice](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#setpricestring-classid-string-instanceid-string-yoursecretkey)<br/>
+2. [RemoveAll](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#removeallstring-yoursecretkey)<br/>
+3. [ItemRequest](https://github.com/danrom11/API_TM/wiki/API-TM---ENG#itemrequeststring-botid-string-yoursecretkey)<br/>
+4. [ReportCreatedTrade](цвц)<br/>
+5. [ReportFailedTrade](цвц)<br/>
+6. [MarketTrades](цвц)<br/>
+7. [MassSetPrice](цвц)<br/>
+### Buying items: ###
+1. [Buy](цвц)<br/>
+### Orders: ###
+1. [GetOrders](цвц)<br/>
+2. [InsertOrder](цвц)<br/>
+3. [UpdateOrder](цвц)<br/>
+4. [ProcessOrder](цвц)<br/>
+5. [DeleteOrders](цвц)<br/>
+6. [StatusOrders](цвц)<br/>
+7. [GetOrdersLog](цвц)<br/>
+### Notifications: ###
+1. [GetNotifications](цвц)<br/>
+2. [UpdateNotification](цвц)<br/>
+### Account Actions: ###
+1. [Trades](цвц)<br/>
+2. [GetMoney](цвц)<br/>
+3. [PingPong](цвц)<br/>
+4. [GoOffline](цвц)<br/>
+5. [SetSteamAPIKey](цвц)<br/>
+6. [SetToken](цвц)<br/>
+7. [GetToken](цвц)<br/>
+8. [GetWSAuth](цвц)<br/>
+9. [UpdateInventory](цвц)<br/>
+10. [InventoryItems](цвц)<br/>
+11. [OperationHistory](цвц)<br/>
+12. [GetDiscounts](цвц)<br/>
+13. [GetCounters](цвц)<br/>
+14. [GetMyProfileHash](цвц)<br/>
+15. [GetProfileItems](цвц)<br/>
+16. [GetMySellOffers](цвц)<br/>
+17. [GetItemsToGive](цвц)<br/>
+### Search for items: ###
+1. [SearchItemByName](цвц)<br/>
+### Instant purchases (purchase without waiting for the transfer of the item) ###
+1. [QuickItems](цвц)<br/>
+2. [QuickBuy](цвц)<br/>
+### Additionally: ###
+1. [GetStickers](цвц)<br/>
+2. [Test](цвц)<br/>
+3. [GetChatLog](цвц)<br/>
+4. [CheckBotStatus](цвц)<br/>
+
+***
+
+## NameDB() 
+Information about items on the main page of the site is based on the offers of sellers who are currently online on the site. It is stored in a special database and updated once a minute. Thus, it makes no sense to scan the main page or search for items more often than once a minute and creates an excessive load on our server.
+A database of all items on sale is available for download in a single file.
+### Usage example
+```c#
+using API_TM;
+ 
+string name = API_CSGO.NameDB();
+```
+
+## DownloadDB(string `directory`, string `namedb`)
+A database of items on sale at a fixed point in time.<br/>
+"csv" format delimiter ";", utf-8 encoding. Not updated.<br/>
+Downloaded by WebClient.<br/>
+### Parametrs
+string `directory` - Download directory<br/>
+string `namedb` - The name of the database file, csv format.
+### Usage example
+```c#
+using API_TM;
+ 
+string dir = "db";
+string nameBase = items_730_1610153311.csv;
+
+API_CSGO.DownloadDB(@dir, nameBase);
+```
+
+## History()
+A list of the last 50 purchases from the entire marketplace.
+### Usage example
+```c#
+using API_TM;
+ 
+string history = API_CSGO.History();
+```
+
+## ItemInfo(string `classid`, string `instanceid`, string `language`, string `yoursecretkey`)
+Information and offers about the sale of a particular item.
+### Parametrs
+string `classid` - The classid of the item in Steam can be found in the link to the item.<br/>
+string `instanceid` - InstanceID of the item in Steam, can be found in the link to the item. <br/>
+string `language` - In what language to get a description of the subject, possible values of ru or en.<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c#
+using API_TM;
+string id = "384801319";
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string item = API_CSGO.ItemInfo(id, "0", "RU", key);
+```
+
+## ItemHistory(string `classid`, string `instanceid`, string `yoursecretkey`)
+Information about prices and the last 500 purchases of a particular item.
+### Parametrs
+string `classid` - The classid of the item in Steam can be found in the link to the item.<br/>
+string `instanceid` - InstanceID of the item in Steam, can be found in the link to the item. <br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c#
+using API_TM;
+
+string id = "384801319";
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string itemHistory = API_CSGO.ItemInfo(id, "0", key);
+```
+
+## GetFloatHash(string `classid`, string `instanceid`, string `yoursecretkey`)
+Get a hash of an item for a Float Value request (wear) from a special server.
+### Parametrs
+string `classid` - The classid of the item in Steam can be found in the link to the item.<br/>
+string `instanceid` - InstanceID of the item in Steam, can be found in the link to the item. <br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c#
+using API_TM;
+
+string id = "384801319";
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string floaths = API_CSGO.GetFloatHash(id, "0", key);
+```
+
+## SellOffers(string `classid`, string `instanceid`, string `yoursecretkey`)
+Receive offers for the sale of a specific item.
+### Parametrs
+string `classid` - The classid of the item in Steam can be found in the link to the item.<br/>
+string `instanceid` - InstanceID of the item in Steam, can be found in the link to the item. <br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c#
+using API_TM;
+
+string id = "384801319";
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string sellOffers = API_CSGO.SellOffers(id, "0", key);
+```
+
+## BestSellOffer(string `classid`, string `instanceid`, string `yoursecretkey`)
+Receive offers for the sale of a specific item.
+### Parametrs
+string `classid` - The classid of the item in Steam can be found in the link to the item.<br/>
+string `instanceid` - InstanceID of the item in Steam, can be found in the link to the item. <br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c#
+using API_TM;
+
+string id = "384801319";
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string bestSellOffers = API_CSGO.BestSellOffer(id, "0", key);
+```
+
+## BuyOffers(string `classid`, string `instanceid`, string `yoursecretkey`)
+Get a list of offers (orders) for the sale of an item. An item billed for this price will be instantly sold.
+### Parametrs
+string `classid` - The classid of the item in Steam can be found in the link to the item.<br/>
+string `instanceid` - InstanceID of the item in Steam, can be found in the link to the item. <br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c#
+using API_TM;
+
+string id = "384801319";
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string buyOffers = API_CSGO.BuyOffers(id, "0", key);
+```
+
+## BestBuyOffer(string `classid`, string `instanceid`, string `yoursecretkey`)
+Get the highest bid (orders) for the sale of the subject. An item billed for this price will be instantly sold.
+### Parametrs
+string `classid` - The classid of the item in Steam can be found in the link to the item.<br/>
+string `instanceid` - InstanceID of the item in Steam, can be found in the link to the item. <br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string id = "384801319";
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string bestBuyOffers = API_CSGO.BestBuyOffer(id, "0", key);
+```
+
+## GetBaseName(string `markethashname`, string `yoursecretkey`)
+Get the base name of an item. Base name is the name of the item without the wear, rarity, or StatTrack modifiers.
+### Parametrs
+string `markethashname` - Market_hash_name of the item on Steam.<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string mHash = "Tour%20of%20Duty%20Ticket";
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string baseName= API_CSGO.GetBaseName(mHash, key);
+```
+
+## GetItemDescription(string `classid`, string `instanceid`, string `yoursecretkey`)
+Get only the item description and hash for the Buy method.
+### Parametrs
+string `classid` - The classid of the item in Steam can be found in the link to the item.<br/>
+string `instanceid` - InstanceID of the item in Steam, can be found in the link to the item. <br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string id = "384801319";
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string itemDescriprion = API_CSGO.GetItemDescription(id, "0", key);
+```
+
+## SetPrice(string `classid`, string `instanceid`, string `yoursecretkey`)
+List a new item for sale. To get a list of items to display, use the GetInv method.
+### Parametrs
+string `classid` - The classid of the item in Steam can be found in the link to the item.<br/>
+string `instanceid` - InstanceID of the item in Steam, can be found in the link to the item. <br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string id = "384801319";
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string price = API_CSGO.SetPrice(id, "0", key);
+```
+
+## RemoveAll(string `yoursecretkey`)
+Removal of all items from sale at once.
+### Parametrs
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string result = API_CSGO.RemoveAll(key);
+```
+
+## ItemRequest(string `botid`, string `yoursecretkey`)
+With this method, you can request the transfer of an item that was purchased from you or purchased by you. You will be sent an offline tradeoffer on Steam, which must be accepted within 2 minutes. A maximum of 20 items can be involved in one operation.
+### Parametrs
+string `botid` - The bot identifier, which can be found using the Trades method, is the ui_bid field for items with the status (ui_status) = 4.<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+string botID = "354589802";
+
+string result = API_CSGO.ItemRequest(botID, key);
+```
+
+## ReportCreatedTrade(string `requestId`, string `tradeOfferId`, string `yoursecretkey`)
+System notification about successful trade creation.
+### Parametrs
+string `requestId` - Offer ID received in ItemRequest.<br/>
+string `tradeOfferId` - ID of the trade offer created on Steam.<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+string reqId= "354589802";
+string treadeOfId= "423123";
+
+string result = API_CSGO.ReportCreatedTrade(reqId, treadeOfId, key);
+```
+
+## ReportFailedTrade(string `requestId`, string `yoursecretkey`)
+Calling this method is necessary if creating a trade is impossible due to the lack of required items. In this case, the system will re-create the item list the next time ItemRequest is called.
+### Parametrs
+string `requestId` - Offer ID received in ItemRequest.<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+string reqId= "354589802";
+
+string result = API_CSGO.ReportFailedTrade(reqId, key);
+```
+
+## MarketTrades(string `yoursecretkey`)
+Get a list of trade offers that have currently been sent by the Market to your account and are awaiting confirmation on Steam.
+### Parametrs
+string `yoursecretkey` - Your API key on the market.
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+
+string result = API_CSGO.MarketTrades(key);
+```
+
+## MassSetPrice(string `name`, string `price`, string `yoursecretkey`)
+Change the price at once for many items on sale by item name.
+### Parametrs
+string `name` - OR Item Name (This can be market_hash_name, market_name in English or Russian) OR the classid_instanceid of the item<br/>
+string `price` - Price in kopecks (minimum 50).<br/>
+string `yoursecretkey` - Your API key on the market.
+### Usage example
+```c# 
+using API_TM;
+
+string key = "Bpm2zO14H8YESg6I956g5SS3tf3AJ9O";
+string name= "lol";
+string price = "8000"
+
+string result = API_CSGO.MassSetPrice(name, price, key);
+```
